@@ -1,0 +1,17 @@
+# Скопируйте: cp terraform.tfvars.example terraform.tfvars
+
+aws_region  = "us-west-1" # регион AWS (куда создаются VPC, ALB, EC2)
+aws_profile = "default"   # имя профиля из ~/.aws/credentials — НЕ путать с region!
+
+name_prefix = "devops-tf-14-3" # префикс имён ресурсов в AWS
+asg_desired = 2                # два инстанса = HA в двух AZ
+
+# FinOps — теги для учёта затрат (Cost Explorer, Budgets, chargeback)
+# После apply активируйте ключи в AWS Console: Billing → Cost allocation tags
+finops_tags = {
+  Environment = "lab"          # dev | staging | prod | lab
+  CostCenter  = "engineering"  # отдел / GL-код плательщика
+  Owner       = "devops-team"  # ответственная команда или email
+  Project     = "devops-lab"   # проект для группировки расходов
+  Application = "ha-web"       # имя сервиса (этот стек ALB+ASG)
+}
